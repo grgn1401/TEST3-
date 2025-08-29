@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Özel Telefon — Karel, Zyxel, Telesis Kurumsal İletişim Çözümleri</title>
+  <meta name="description" content="Özel Telefon: Karel Aydın Yetkili Satıcısı. Bulut santral, çağrı merkezi, telefon santralı, ağ ve güvenlik çözümleri. Ücretsiz keşif ve proje danışmanlığı."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --brand:#0ea5e9; }
+    html { scroll-behavior:smooth }
+    body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji" }
+    .reveal { opacity:0; transform:translateY(12px); transition:opacity .6s ease, transform .6s ease }
+    .reveal.in { opacity:1; transform:none }
+    .blob { filter: blur(60px); opacity:.35; animation: float 12s ease-in-out infinite alternate }
+    .blob.delay { animation-delay: -6s }
+    @keyframes float { from{ transform: translateY(0px) scale(1)} to{ transform: translateY(-20px) scale(1.1)} }
+    .slider{ position:relative; overflow:hidden }
+    .slides{ display:flex; transition: transform .7s ease }
+    .slide{ flex:0 0 100% }
+    .glass { backdrop-filter: blur(8px); background: rgba(255,255,255,.7) }
+    /* mobil menü */
+    #nav.mobile-active { display:block !important; position:absolute; top:64px; left:0; right:0; background:#fff; border-top:1px solid #e5e7eb; box-shadow:0 6px 16px rgba(0,0,0,.06)}
+    #nav.mobile-active ul { flex-direction:column; padding:1rem; gap:1rem; }
+    /* Logo scaling */
+    .site-logo { max-height: 48px; height: auto; width: auto; object-fit: contain; }
+    @media (min-width:768px){ .site-logo { max-height: 64px; } }
+    /* Floating WhatsApp (Hızlı Destek) */
+    .wa-fab{position:fixed;right:16px;bottom:16px;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 20px rgba(37,211,102,.35),0 2px 6px rgba(0,0,0,.2);z-index:60;transition:transform .18s ease-in-out}
+    .wa-fab:hover{transform:translateY(-2px)}
+    .wa-fab svg{width:34px;height:34px;display:block}
+  </style>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Mobil menü
+    const navBtn = document.querySelector('#navBtn');
+    const nav = document.querySelector('#nav');
+    const body = document.body;
+    if (navBtn && nav) {
+      navBtn.setAttribute('aria-controls', 'nav');
+      navBtn.setAttribute('aria-expanded', 'false');
+      navBtn.addEventListener('click', () => {
+        const active = nav.classList.toggle('mobile-active');
+        navBtn.setAttribute('aria-expanded', String(active));
+        body.style.overflow = active ? 'hidden' : '';
+      });
+      document.addEventListener('click', (e) => {
+        if (!nav.contains(e.target) && !navBtn.contains(e.target) && nav.classList.contains('mobile-active')) {
+          nav.classList.remove('mobile-active');
+          navBtn.setAttribute('aria-expanded', 'false');
+          body.style.overflow = '';
+        }
+      });
+    }
+
+    // Reveal animasyonları
+    const io = new IntersectionObserver((els) => {
+      els.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, { threshold: .14 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Sliderlar (hero ve referanslar)
+    document.querySelectorAll('.slides').forEach(slides => {
+      let i = 0; const count = slides.children.length; if (count < 2) return;
+      setInterval(() => { i = (i + 1) % count; slides.style.transform = `translateX(-${i * 100}%)`; }, 3500);
+    });
+
+    // KVKK modal
+    const kvkk = document.getElementById('kvkk-modal');
+    if (kvkk) {
+      document.querySelectorAll('[data-kvkk-open]').forEach(b => b.addEventListener('click', () => kvkk.showModal()));
+      document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => kvkk.close()));
+      kvkk.addEventListener('click', (e) => {
+        const panel = kvkk.querySelector('.kvkk-panel'); if (!panel) return;
+        const r = panel.getBoundingClientRect(); const inside = e.clientX>=r.left && e.clientX<=r.right && e.clientY>=r.top && e.clientY<=r.bottom;
+        if (!inside) kvkk.close();
+      });
+    }
+
+    // Yıl
+    const yil = document.getElementById('yil'); if (yil) yil.textContent = new Date().getFullYear();
+  });
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 overflow-x-hidden">
+  <!-- decorative blobs -->
+  <div class="pointer-events-none fixed inset-0 -z-10">
+    <div class="absolute -top-24 -left-24 size-72 rounded-full bg-cyan-300 blob"></div>
+    <div class="absolute top-1/3 -right-16 size-80 rounded-full bg-blue-400 blob delay"></div>
+    <div class="absolute bottom-0 left-1/3 size-72 rounded-full bg-sky-200 blob"></div>
+  </div>
+
+  <!-- Top bar -->
+  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-center justify-between h-16">
+        <a href="#" class="flex items-center gap-3">
+          <img src="logo-horizontal-full.png" alt="Özel Telefon" class="site-logo" loading="eager" decoding="async">
+        </a>
+        <nav id="nav" class="hidden md:block">
+          <ul class="flex items-center gap-6 text-sm font-medium">
+            <li><a href="#hizmetler" class="hover:text-sky-600">Hizmetler</a></li>
+            <li><a href="#urunler" class="hover:text-sky-600">Ürünler</a></li>
+            <li><a href="#cozumler" class="hover:text-sky-600">Çözümler</a></li>
+            <li><a href="#referanslar" class="hover:text-sky-600">Referanslar</a></li>
+            <li><a href="#iletisim" class="hover:text-sky-600">İletişim</a></li>
+            <li><button data-kvkk-open class="px-3 py-1.5 rounded-full bg-slate-900 text-white">KVKK</button></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-3">
+          <button id="navBtn" class="md:hidden inline-flex items-center justify-center size-10 rounded-xl border border-slate-300" aria-label="Menüyü aç/kapat">☰</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 py-16 md:py-24">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="reveal">
+          <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">
+            Karel, Zyxel ve Telesis ile <span class="text-sky-600">uçtan uca iletişim</span> ve ağ çözümleri
+          </h1>
+          <p class="mt-4 text-lg text-slate-600 max-w-xl">Bulut santral (sanal santral), çağrı merkezi, IP telefon ve ağ (switch, Wi‑Fi, güvenlik) çözümlerini tek elden kuruyor, yönetiyor ve destekliyoruz.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#iletisim" class="px-5 py-3 rounded-xl bg-sky-600 text-white font-semibold">Ücretsiz Keşif Talep Et</a>
+            <a href="#urunler" class="px-5 py-3 rounded-xl border border-slate-300">Ürünleri Gör</a>
+          </div>
+          <ul class="mt-6 text-sm text-slate-600 grid grid-cols-2 gap-3 max-w-lg">
+            <li class="flex items-center gap-2">✅ 30+ yıllık deneyim</li>
+            <li class="flex items-center gap-2">✅ Aydın ve çevresine hızlı kurulum</li>
+            <li class="flex items-center gap-2">✅ Yetkili servis & satış</li>
+            <li class="flex items-center gap-2">✅ 7/24 destek seçenekleri</li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <div class="relative rounded-2xl shadow-xl ring-1 ring-slate-200 bg-white p-4">
+            <div class="slider rounded-xl overflow-hidden">
+              <div class="slides" aria-live="polite">
+                <div class="slide"><img alt="Mutlu müşteri — çağrı merkezi ekibi" class="w-full h-56 sm:h-72 md:h-80 object-cover" src="https://source.unsplash.com/1600x900/?call-center,smile"/></div>
+                <div class="slide"><img alt="Güleryüzlü müşteri temsilcisi" class="w-full h-56 sm:h-72 md:h-80 object-cover" src="https://source.unsplash.com/1600x900/?customer-service,team"/></div>
+                <div class="slide"><img alt="Headset kullanan destek ekibi" class="w-full h-56 sm:h-72 md:h-80 object-cover" src="https://source.unsplash.com/1600x900/?support,headset"/></div>
+                <div class="slide"><img alt="Contact center — operatörler" class="w-full h-56 sm:h-72 md:h-80 object-cover" src="https://source.unsplash.com/1600x900/?contact-center,operator"/></div>
+                <div class="slide"><img alt="Memnun müşteri — ekip çalışması" class="w-full h-56 sm:h-72 md:h-80 object-cover" src="https://source.unsplash.com/1600x900/?business,team,smile"/></div>
+                <div class="slide"><img alt="Ofiste işbirliği ve mutluluk" class="w-full h-56 sm:h-72 md:h-80 object-cover" src="https://source.unsplash.com/1600x900/?office,collaboration,smile"/></div>
+                <div class="slide"><img alt="Çağrı merkezi — mutlu müşteri teması" class="w-full h-56 sm:h-72 md:h-80 object-cover" src="https://source.unsplash.com/1600x900/?call,agent,smile"/></div>
+              </div>
+            </div>
+            <div class="mt-4 grid grid-cols-3 gap-3 text-center text-xs">
+              <div class="p-3 rounded-xl bg-slate-50">%40’a varan <br/> tasarruf</div>
+              <div class="p-3 rounded-xl bg-slate-50">Bulut yedekli <br/> mimari</div>
+              <div class="p-3 rounded-xl bg-slate-50">Hızlı kurulum <br/> & taşıma</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats band (Öne çıkan sayılar) -->
+  <section aria-label="Öne çıkan sayılar" class="reveal py-10 bg-white/60 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 text-center">
+        <div class="p-6 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+          <div class="mx-auto mb-3 w-12 h-12 grid place-items-center rounded-xl bg-sky-50 text-sky-600 ring-1 ring-sky-100" aria-hidden="true">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2"/><path d="M2 20c0-3.314 4.686-6 7-6s7 2.686 7 6"/><path d="M14.5 13.5c2.3 0 5.5 1.8 5.5 4.5"/></svg>
+          </div>
+          <div class="text-3xl md:text-4xl font-extrabold text-slate-900">1200+</div>
+          <div class="mt-1 text-sm text-slate-600">Müşteri</div>
+        </div>
+        <div class="p-6 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+          <div class="mx-auto mb-3 w-12 h-12 grid place-items-center rounded-xl bg-sky-50 text-sky-600 ring-1 ring-sky-100" aria-hidden="true">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
+          <div class="text-3xl md:text-4xl font-extrabold text-slate-900">30+ yıl</div>
+          <div class="mt-1 text-sm text-slate-600">Tecrübe</div>
+        </div>
+        <div class="p-6 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+          <div class="mx-auto mb-3 w-12 h-12 grid place-items-center rounded-xl bg-sky-50 text-sky-600 ring-1 ring-sky-100" aria-hidden="true">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01"/><path d="M8 15c1.2 1.2 2.8 2 4 2s2.8-.8 4-2"/></svg>
+          </div>
+          <div class="text-3xl md:text-4xl font-extrabold text-slate-900">%98</div>
+          <div class="mt-1 text-sm text-slate-600">Mutlu Müşteri</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partners -->
+  <section aria-label="Çözüm Ortakları" class="py-10 bg-white/70 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4">
+      <p class="text-center text-sm uppercase tracking-widest text-slate-500">Çözüm Ortaklarımız</p>
+      <div class="mt-6 grid grid-cols-2 md:grid-cols-3 items-center gap-6 opacity-80">
+        <img src="Karel.png" alt="Karel" class="mx-auto h-10 sm:h-12 object-contain">
+        <img src="Zyxel.png" alt="Zyxel" class="mx-auto h-10 sm:h-12 object-contain">
+        <img src="Telesis.png" alt="Telesis" class="mx-auto h-10 sm:h-12 object-contain">
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="hizmetler" class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="reveal text-center">
+        <h2 class="text-3xl font-extrabold">Hizmetler</h2>
+        <p class="mt-2 text-slate-600">Keşiften kurulum ve eğitim/sonrası desteğe kadar tek elden hizmet.</p>
+      </div>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="reveal p-6 rounded-2xl bg-white shadow ring-1 ring-slate-200">
+          <h3 class="font-bold">Ücretsiz Keşif & Projelendirme</h3>
+          <p class="mt-2 text-sm text-slate-600">İhtiyacınızı yerinde analiz ediyor, ölçeklenebilir bir mimari tasarlıyoruz.</p>
+        </div>
+        <div class="reveal p-6 rounded-2xl bg-white shadow ring-1 ring-slate-200">
+          <h3 class="font-bold">Kurulum & Taşıma</h3>
+          <p class="mt-2 text-sm text-slate-600">Yeni kurulum, mevcut sistemlerin iyileştirilmesi ve numara taşıma.</p>
+        </div>
+        <div class="reveal p-6 rounded-2xl bg-white shadow ring-1 ring-slate-200">
+          <h3 class="font-bold">Eğitim & Destek</h3>
+          <p class="mt-2 text-sm text-slate-600">Yetkili servis güvencesi ile SLA seçenekleri ve 7/24 destek.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="urunler" class="py-2">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="reveal text-center">
+        <h2 class="text-3xl font-extrabold">Öne Çıkan Ürünler</h2>
+        <p class="mt-2 text-slate-600">Bulut tabanlı çözümlerle esnek, güvenli ve ekonomik iletişim.</p>
+      </div>
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <article class="reveal p-6 rounded-2xl bg-white shadow ring-1 ring-slate-200">
+          <h3 class="font-bold">Bulut Santral (Sanal Santral)</h3>
+          <p class="mt-2 text-sm text-slate-600">Şubeler arası tek numara, çağrı kayıt, IVR, raporlama ve uzaktan çalışma.</p>
+        </article>
+        <article class="reveal p-6 rounded-2xl bg-white shadow ring-1 ring-slate-200">
+          <h3 class="font-bold">Bulut Çağrı Merkezi</h3>
+          <p class="mt-2 text-sm text-slate-600">Çoklu hat, kuyruklar, performans panoları, duvar ekranı ve outbound kampanya.</p>
+        </article>
+        <article class="reveal p-6 rounded-2xl bg-white shadow ring-1 ring-slate-200">
+          <h3 class="font-bold">Telefon Santralları & IP Telefonlar</h3>
+          <p class="mt-2 text-sm text-slate-600">Karel IP/PBX sistemleri, IP DECT ve operatör masası çözümleri.</p>
+        </article>
+      </div>
+      <div class="mt-6 grid md:grid-cols-3 gap-6">
+        <article class="reveal p-6 rounded-2xl bg-white shadow ring-1 ring-slate-200">
+          <h3 class="font-bold">Zyxel Ağ Çözümleri</h3>
+          <p class="mt-2 text-sm text-slate-600">Switch, güvenlik duvarı, Wi‑Fi 6/7, Nebula bulut yönetimi ile merkezi kontrol.</p>
+        </article>
+        <article class="reveal p-6 rounded-2xl bg-white shadow ring-1 ring-slate-200">
+          <h3 class="font-bold">IP DECT Sistemleri</h3>
+          <p class="mt-2 text-sm text-slate-600">Geniş alan kapsaması, el cihazları ve güvenilir dolaşım.</p>
+        </article>
+        <article class="reveal p-6 rounded-2xl bg-white shadow ring-1 ring-slate-200">
+          <h3 class="font-bold">E‑Faks & Sabit Telefon Hizmetleri</h3>
+          <p class="mt-2 text-sm text-slate-600">Numara tahsisi/taşıma, kota dostu ses paketleri ve e‑faks.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solutions by company size -->
+  <section id="cozumler" class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="reveal text-center">
+        <h2 class="text-3xl font-extrabold">İşletme Ölçeğine Göre Çözümler</h2>
+        <p class="mt-2 text-slate-600">Küçük, orta ve büyük yapılar için doğru maliyet/doğru teknoloji.</p>
+      </div>
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <div class="reveal p-6 rounded-2xl bg-white ring-1 ring-slate-200 shadow">
+          <h3 class="font-bold">Küçük Ölçek</h3>
+          <p class="mt-2 text-sm text-slate-600">5‑25 kullanıcı • sanal santral • uygun fiyatlı IP telefonlar • e‑faks.</p>
+        </div>
+        <div class="reveal p-6 rounded-2xl bg-white ring-1 ring-slate-200 shadow">
+          <h3 class="font-bold">Orta Ölçek</h3>
+          <p class="mt-2 text-sm text-slate-600">25‑150 kullanıcı • çağrı merkezi • çoklu şube • Nebula ağ yönetimi.</p>
+        </div>
+        <div class="reveal p-6 rounded-2xl bg-white ring-1 ring-slate-200 shadow">
+          <h3 class="font-bold">Büyük Ölçek</h3>
+          <p class="mt-2 text-sm text-slate-600">150+ kullanıcı • yüksek erişilebilirlik • MPLS/VPN • güvenlik duvarı.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- References slider -->
+  <section id="referanslar" class="py-16 bg-white/70 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="reveal text-center">
+        <h2 class="text-3xl font-extrabold">Referanslar & Projeler</h2>
+        <p class="mt-2 text-slate-600">Aydın ve çevresinde yüzlerce kurulum.</p>
+      </div>
+      <div class="mt-8 slider rounded-2xl ring-1 ring-slate-200 bg-white">
+        <div class="slides" aria-live="polite">
+          <div class="slide p-8">
+            <blockquote class="max-w-3xl mx-auto text-center text-lg">“Bulut santrale geçişimiz 1 günde tamamlandı, raporlama ve kayıtlar harika.”<br><span class="text-sm text-slate-500">— Müşteri Yorumu</span></blockquote>
+          </div>
+          <div class="slide p-8">
+            <blockquote class="max-w-3xl mx-auto text-center text-lg">“Zyxel Nebula ile tüm şubeleri tek panelden yönetiyoruz.”<br><span class="text-sm text-slate-500">— Müşteri Yorumu</span></blockquote>
+          </div>
+          <div class="slide p-8">
+            <blockquote class="max-w-3xl mx-auto text-center text-lg">“Çağrı merkezinde verimlilik %30 arttı.”<br><span class="text-sm text-slate-500">— Müşteri Yorumu</span></blockquote>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="hakkimizda" class="py-16">
+    <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+      <div class="reveal">
+        <h2 class="text-3xl font-extrabold">Hakkımızda</h2>
+        <p class="mt-3 text-slate-600">Özel Telefon; telefon santralleri (PBX), iletişim, güvenlik ve ağ çözümlerinde <strong>30+ yıllık</strong> deneyimiyle satış, montaj ve montaj sonrası destek sunar. Karel Aydın yetkili satıcısı ve servisi olarak yüzlerce projeye imza attık.</p>
+        <ul class="mt-4 text-sm text-slate-600 space-y-2">
+          <li>• Yerinde keşif ve doğru planlama</li>
+          <li>• Yetkili servis güvencesi</li>
+          <li>• Hızlı kurulum & yalın bakım</li>
+        </ul>
+      </div>
+      <div class="reveal glass rounded-2xl p-6 ring-1 ring-slate-200">
+        <h3 class="font-semibold">Sertifikalar & İş Ortaklıkları</h3>
+        <p class="mt-2 text-sm text-slate-600">Karel, Zyxel, Telesis ürünlerinde uzman ekip.</p>
+        <div class="mt-4 grid grid-cols-3 gap-4 items-center">
+          <div class="h-14 bg-white rounded-xl ring-1 ring-slate-200 grid place-items-center">Karel</div>
+          <div class="h-14 bg-white rounded-xl ring-1 ring-slate-200 grid place-items-center">Zyxel</div>
+          <div class="h-14 bg-white rounded-xl ring-1 ring-slate-200 grid place-items-center">Telesis</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="iletisim" class="py-16">
+    <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-10">
+      <div class="reveal">
+        <h2 class="text-3xl font-extrabold">İletişim</h2>
+        <p class="mt-2 text-slate-600">Her türlü soru ve teklif için bize ulaşın. Formu doldurun, sizi arayalım.</p>
+        <div class="mt-6 space-y-3 text-slate-700">
+          <div>📍 <strong>Adres:</strong> Hasanefendi‑Ramazanpaşa Bul. Bedesten İş Merkezi Z91, Efeler / Aydın</div>
+          <div>☎️ <strong>Telefon:</strong> <a href="tel:+902562151125" class="text-sky-700 hover:underline">0 256 215 11 25</a></div>
+          <div>💬 <strong>WhatsApp:</strong> <a class="text-sky-700 hover:underline" target="_blank" href="https://wa.me/902562151125">Hemen yazın</a></div>
+          <div>✉️ <strong>E‑posta:</strong> <a href="mailto:bilgi@ozeltelefon.com.tr" class="text-sky-700 hover:underline">bilgi@ozeltelefon.com.tr</a></div>
+        </div>
+        <div class="mt-6">
+          <iframe title="Harita" class="w-full h-64 rounded-2xl ring-1 ring-slate-200" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Hasanefendi-Ramazanpa%C5%9Fa%20Bul.%20Bedesten%20%C4%B0%C5%9F%20Merkezi%20Z91%20Ayd%C4%B1n%20Efeler&output=embed"></iframe>
+        </div>
+      </div>
+      <form class="reveal bg-white p-6 rounded-2xl ring-1 ring-slate-200 shadow space-y-4" name="iletisim-formu" method="post" action="mailto:bilgi@ozeltelefon.com.tr" enctype="text/plain">
+        <div class="grid md:grid-cols-2 gap-4">
+          <label class="text-sm">Ad Soyad<input required name="ad" class="mt-1 w-full rounded-xl border px-3 py-2"/></label>
+          <label class="text-sm">Şirket<input name="sirket" class="mt-1 w-full rounded-xl border px-3 py-2"/></label>
+          <label class="text-sm">Telefon<input required type="tel" name="telefon" inputmode="tel" pattern="^[0-9\s()+-]{6,}$" class="mt-1 w-full rounded-xl border px-3 py-2"/></label>
+          <label class="text-sm">E‑posta<input required type="email" name="email" class="mt-1 w-full rounded-xl border px-3 py-2"/></label>
+        </div>
+        <label class="text-sm block">Konu<input name="konu" class="mt-1 w-full rounded-xl border px-3 py-2"/></label>
+        <label class="text-sm block">Mesaj<textarea required name="mesaj" rows="4" class="mt-1 w-full rounded-xl border px-3 py-2"></textarea></label>
+        <div class="flex items-start gap-2 text-sm">
+          <input id="kvkk-onay" type="checkbox" required class="mt-1"> 
+          <label for="kvkk-onay">KVKK <button type="button" data-kvkk-open class="text-sky-700 underline">aydınlatma metnini</button> okudum ve onaylıyorum.</label>
+        </div>
+        <div class="pt-2 flex gap-3">
+          <button class="px-5 py-3 rounded-xl bg-sky-600 text-white font-semibold" type="submit">Gönder</button>
+          <a href="https://wa.me/902562151125" target="_blank" class="px-5 py-3 rounded-xl border">WhatsApp</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-12 grid md:grid-cols-4 gap-8">
+      <div>
+        <h4 class="font-semibold">Özel Telefon</h4>
+        <p class="mt-3 text-sm text-slate-400">Karel yetkili satıcı ve servisi. Bulut santral, çağrı merkezi, IP telefon ve ağ çözümleri.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold">Ürünler</h4>
+        <ul class="mt-3 space-y-2 text-sm text-slate-300">
+          <li>Bulut Santral</li>
+          <li>Bulut Çağrı Merkezi</li>
+          <li>Telefon Santralları</li>
+          <li>Zyxel Ağ & Güvenlik</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold">Çözümler</h4>
+        <ul class="mt-3 space-y-2 text-sm text-slate-300">
+          <li>Küçük Ölçek</li>
+          <li>Orta Ölçek</li>
+          <li>Büyük Ölçek</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold">İletişim</h4>
+        <p class="mt-3 text-sm text-slate-300">Hasanefendi‑Ramazanpaşa Bul. Bedesten İş Merkezi Z91, Efeler / Aydın</p>
+        <p class="text-sm mt-2"><a href="tel:+902562151125" class="hover:underline">0 256 215 11 25</a></p>
+        <p class="text-sm mt-1"><a href="mailto:bilgi@ozeltelefon.com.tr" class="hover:underline">bilgi@ozeltelefon.com.tr</a></p>
+        <div class="mt-3 flex gap-3 text-sm">
+          <a href="#" class="hover:underline">Kullanım ve Gizlilik</a>
+          <button data-kvkk-open class="hover:underline">KVKK</button>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-slate-700/60 py-4 text-center text-xs text-slate-400">© <span id="yil"></span> Özel Telefon</div>
+  </footer>
+
+  <!-- KVKK Modal -->
+  <dialog id="kvkk-modal" class="backdrop:bg-black/40 rounded-2xl p-0 w-[min(920px,92vw)]">
+    <div class="kvkk-panel p-6 md:p-8 bg-white rounded-2xl">
+      <div class="flex items-start justify-between gap-6">
+        <h3 class="text-xl font-bold">KVKK Aydınlatma Metni (Özet)</h3>
+        <button data-close class="size-9 rounded-xl border" aria-label="Kapat">Kapat</button>
+      </div>
+      <div class="mt-4 space-y-3 text-sm text-slate-700 max-h-[60vh] overflow-auto">
+        <p>Özel Telefon olarak; 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında, müşteri ve ziyaretçi verilerinizi <strong>hukuka uygun</strong> şekilde işlemekte ve korumaktayız.</p>
+        <ul class="list-disc list-inside space-y-1">
+          <li>İşlenen veriler: Kimlik, iletişim, çağrı/teknik kayıtları, fatura ve cihaz bilgileri.</li>
+          <li>İşleme amaçları: Tekliflendirme, kurulum, destek hizmetleri, yasal yükümlülüklerin yerine getirilmesi.</li>
+          <li>Hukuki sebepler: Sözleşmenin ifası, meşru menfaat, açık rıza (gerekli hallerde).</li>
+          <li>Aktarım: Yalnızca hizmet sağlayıcılarımıza ve mevzuat gereği yetkili kurumlara.</li>
+          <li>Haklarınız: KVKK m.11 kapsamındaki tüm haklar (erişim, düzeltme, silme, itiraz).</li>
+          <li>Başvuru: <a class="text-sky-700 underline" href="mailto:kvkk@ozeltelefon.com.tr">kvkk@ozeltelefon.com.tr</a> adresine yazılı başvuru.</li>
+        </ul>
+        <p class="text-slate-500">Not: Bu metin örnek/özet amaçlıdır. Hukuk danışmanınızla kontrol ederek son halini yayımlayınız.</p>
+      </div>
+      <div class="mt-5 flex justify-end gap-3">
+        <button data-close class="px-5 py-2 rounded-xl border">Kapat</button>
+        <button data-close class="px-5 py-2 rounded-xl bg-sky-600 text-white">Okudum</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Floating WhatsApp FAB (inline SVG) -->
+  <a class="wa-fab" href="https://wa.me/902562151125" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile Hızlı Destek" title="WhatsApp ile Hızlı Destek">
+    <svg viewBox="0 0 512 512" role="img" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="waClip"><circle cx="256" cy="256" r="256"/></clipPath>
+      </defs>
+      <g clip-path="url(#waClip)">
+        <rect width="512" height="512" fill="#25D366"/>
+        <path fill="#fff" d="M334.7 276.7c-3.6-1.8-21.1-10.4-24.3-11.5-3.2-1.1-5.5-1.8-7.8 1.8s-8.9 11.5-10.9 13.9-4 2.9-7.6 1.1c-3.6-1.8-15.1-5.5-28.8-17.8-10.7-9.5-17.9-21.1-20-24.7-2.1-3.6-.2-5.7 1.6-7.5 1.7-1.7 3.6-4.3 5.3-6.4 1.8-2.1 2.3-3.7 3.5-6 1.2-2.3.6-4.5-.3-6.4-.9-1.9-7.9-19.3-10.9-26.3-2.9-7-5.8-5.9-8.1-5.9h-7c-2.3 0-6.3.9-9.7 4.5-3.3 3.6-12.6 12.5-12.6 30.5s9.1 35.2 10.4 37.7c1.3 2.5 24.4 37.4 59.1 52.5 8.2 3.5 14.7 5.7 19.7 7.3 8.2 2.7 15.7 2.2 21.5 1.3 6.6-1 20.1-8.2 22.8-16.3 2.8-8.1 2.8-14.9 2.1-16.4-.7-1.5-3.2-2.3-7-4.2z"/>
+      </g>
+    </svg>
+  </a>
+</body>
+</html>
